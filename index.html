@@ -1,0 +1,672 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-01X9HD6QHX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-01X9HD6QHX');
+</script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ciência em pauta | jornalismo científico com olhar crítico</title>
+    <meta name="description" content="Jornalismo científico com olhar crítico: o que o estudo diz, o que o método mede e quem ganha com a notícia. Casos do noticiário brasileiro e pesquisa nacional e internacional, conferidos em fonte. Nova leva a cada quinze dias, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <link rel="canonical" href="https://araujofamilia.github.io/ciencia-em-pauta/">
+    <meta property="og:type" content="article">
+    <meta property="og:site_name" content="Artur Araujo">
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:url" content="https://araujofamilia.github.io/ciencia-em-pauta/">
+    <meta property="og:title" content="Ciência em pauta | jornalismo científico com olhar crítico">
+    <meta property="og:description" content="Jornalismo científico com olhar crítico: o que o estudo diz, o que o método mede e quem ganha com a notícia. Casos do noticiário brasileiro e pesquisa nacional e internacional, conferidos em fonte. Nova leva a cada quinze dias, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="Ciência em pauta | jornalismo científico com olhar crítico">
+    <meta name="twitter:description" content="Jornalismo científico com olhar crítico: o que o estudo diz, o que o método mede e quem ganha com a notícia. Casos do noticiário brasileiro e pesquisa nacional e internacional, conferidos em fonte. Nova leva a cada quinze dias, de Artur Araújo, Jornalismo, PUC-Campinas.">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg: #EEEEEE;
+            --card: #FFFFFF;
+            --ink: #12141C;
+            --muted: #5A6474;
+            --accent: #24508C;
+            --accent-strong: #16335C;
+            --accent-soft: #E6EDF7;
+            --line: #D6D6D6;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg);
+            background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1px, transparent 1px);
+            background-size: 22px 22px;
+            color: var(--ink);
+            line-height: 1.6;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 2.5rem;
+        }
+
+        .tagline {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 0.55em;
+            height: 1em;
+            background: var(--accent);
+            margin-left: 0.35em;
+            vertical-align: text-bottom;
+            animation: blink 1.1s steps(1) infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .cursor { animation: none; }
+        }
+
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 2.6rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            margin-bottom: 1rem;
+            line-height: 1.15;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            margin-bottom: 2rem;
+            max-width: 660px;
+        }
+
+        .subtitle a, .intro a, footer a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .meta {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog {
+            display: inline-flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+            background: var(--accent-soft);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            padding: 0.5rem 0.9rem;
+            font-size: 0.82rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .changelog-atual,
+        .changelog-anteriores,
+        .changelog-contador {
+            flex-basis: 100%;
+            line-height: 1.55;
+        }
+
+        .changelog-anteriores summary {
+            cursor: pointer;
+            color: var(--accent-strong);
+            font-weight: 600;
+        }
+
+        .changelog-anteriores p {
+            margin-top: 0.75rem;
+        }
+
+        .changelog-contador {
+            display: flex;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            color: var(--muted, #666);
+        }
+
+        .changelog-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.66rem;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--accent-strong);
+            background: var(--card);
+            padding: 0.15rem 0.5rem;
+            border-radius: 4px;
+        }
+
+        .hit-counter-inline {
+            margin-left: 0.4rem;
+            display: inline-flex;
+            align-items: center;
+        }
+
+        .hit-counter-inline img {
+            vertical-align: middle;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            display: flex;
+            flex-direction: column;
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem 1.5rem;
+        }
+
+        .stat-number {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 1.9rem;
+            font-weight: 600;
+            color: var(--accent);
+            line-height: 1.2;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.68rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            max-width: 200px;
+        }
+
+        .intro {
+            margin-bottom: 1.5rem;
+            max-width: 720px;
+        }
+
+        .toolbar {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 2.5rem;
+        }
+
+        #search-input {
+            width: 100%;
+            padding: 0.8rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.9rem;
+            color: var(--ink);
+            border: 1px solid var(--line);
+            border-radius: 6px;
+            background: var(--bg);
+        }
+
+        #search-input::placeholder {
+            color: #9AA5B1;
+        }
+
+        #search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(31, 95, 63, 0.15);
+        }
+
+        .chips {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.8rem;
+        }
+
+        .chip {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.74rem;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+            background: var(--bg);
+            color: var(--ink);
+            cursor: pointer;
+        }
+
+        .chip:hover {
+            border-color: var(--accent);
+        }
+
+        .chip[aria-pressed="true"] {
+            background: var(--accent);
+            border-color: var(--accent);
+            color: #FFFFFF;
+        }
+
+        .chip:focus-visible, a:focus-visible, .back-to-top:focus-visible {
+            outline: 3px solid rgba(31, 95, 63, 0.4);
+            outline-offset: 2px;
+        }
+
+        .grupo {
+            margin-bottom: 3rem;
+        }
+
+        .grupo h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.5rem;
+            font-weight: 600;
+            letter-spacing: -0.01em;
+            padding-bottom: 0.5rem;
+            margin-bottom: 0.5rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .grupo-desc {
+            color: var(--muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .caso {
+            background: var(--card);
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border: 1px solid var(--line);
+            border-left: 3px solid var(--accent);
+            border-radius: 8px;
+            scroll-margin-top: 1rem;
+        }
+
+        .caso:target {
+            box-shadow: 0 0 0 3px rgba(31, 95, 63, 0.28);
+        }
+
+        .caso h3 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 1.12rem;
+            font-weight: 600;
+            line-height: 1.35;
+            margin-bottom: 0.8rem;
+        }
+
+        .caso p {
+            margin-bottom: 0.8rem;
+        }
+
+        .case-meta {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.7rem;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 0.6rem;
+        }
+
+        .case-meta a, .case-sources a, .caso p a {
+            color: var(--accent-strong);
+            text-underline-offset: 2px;
+        }
+
+        .case-meta a:hover, .case-sources a:hover, .caso p a:hover, .subtitle a:hover, .intro a:hover, footer a:hover {
+            color: var(--accent);
+        }
+
+        .caso .case-sources {
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-bottom: 0;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 2rem;
+            color: var(--muted);
+        }
+
+        .fecho {
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        footer {
+            margin-top: 4rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--line);
+            font-size: 0.9rem;
+            color: var(--muted);
+            text-align: center;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            background: var(--accent);
+            color: #FFFFFF;
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .back-to-top:hover {
+            opacity: 0.85;
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 1rem;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .stat-number {
+                font-size: 1.5rem;
+            }
+        }
+        .leia-tambem, .autor { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .leia-tambem { border-left: 3px solid var(--accent); }
+        .leia-tambem .rotulo, .autor .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .leia-tambem h3, .autor h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.15rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .leia-tambem p, .autor p { margin-bottom: 0.8rem; }
+        .leia-tambem p:last-child, .autor p:last-child { margin-bottom: 0; }
+        .leia-tambem a, .autor a, .meta a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .leia-tambem a:hover, .autor a:hover, .meta a:hover { color: var(--accent); }
+
+    
+        .ver-imagem { display:flex; flex-wrap:wrap; gap:0.5rem; align-items:center; margin:0.6rem 0 1rem; font-size:0.85rem; }
+        .ver-imagem span { font-family:'JetBrains Mono', monospace; font-size:0.7rem; letter-spacing:0.08em; text-transform:uppercase; color:var(--muted); }
+        .ver-imagem a { display:inline-block; background:var(--accent-soft); color:var(--accent-strong); border:1px solid var(--accent); border-radius:999px; padding:0.25rem 0.8rem; text-decoration:none; font-weight:500; }
+        .ver-imagem a:hover { background:var(--accent); color:#fff; }
+        .fotos { display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.8rem; margin:0.8rem 0 1.2rem; }
+        .fotos figure, figure.diagrama { margin:0; }
+        .fotos img { width:100%; height:220px; object-fit:cover; border-radius:6px; border:1px solid var(--line); display:block; background:var(--line); }
+        figure.diagrama { margin:1rem 0 1.2rem; }
+        .fotos figcaption, figure.diagrama figcaption { font-size:0.78rem; color:var(--muted); margin-top:0.35rem; line-height:1.4; }
+        .fotos figcaption a { color:var(--muted); }
+    
+        .manchete { background: var(--accent-soft); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .manchete .rotulo, .leia-tambem .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .manchete p { font-size: 1.05rem; }
+        .manchete a { color: var(--accent-strong); text-underline-offset: 2px; }
+        h3.subgrupo { font-family: 'Space Grotesk', sans-serif; font-size: 1.2rem; font-weight: 600; margin: 2rem 0 1rem; }
+        .tabela-rolagem { overflow-x: auto; margin-bottom: 2rem; background: var(--card); border: 1px solid var(--line); border-radius: 8px; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        th, td { text-align: left; padding: 0.7rem 0.9rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); background: var(--accent-soft); }
+        tr:last-child td { border-bottom: none; }
+        td a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .tipo { display:inline-block; font-family:'JetBrains Mono', monospace; font-size:0.66rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; padding:0.1rem 0.5rem; border-radius:4px; margin-right:0.4rem; }
+        .tipo-noticia { background:#24508C; color:#fff; }
+        .tipo-teoria { background:#3A2A4A; color:#fff; }
+        .caso.teoria { border-left-color:#3A2A4A; }
+        .aviso-ia { font-size:0.85em; opacity:0.75; margin-top:0.5rem; }
+    
+        .tipo-acervo { background:#8A6418; color:#fff; }
+        .caso.acervo { border-left-color:#8A6418; }
+        .metodo { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 1.5rem; margin-bottom: 2rem; }
+        .metodo ol { margin: 0.6rem 0 0.8rem 1.4rem; }
+        .metodo li { margin-bottom: 0.45rem; }
+        .metodo .rotulo { font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent-strong); margin-bottom: 0.5rem; }
+        .metodo h2 { font-family: 'Space Grotesk', sans-serif; font-size: 1.3rem; font-weight: 600; margin-bottom: 0.6rem; }
+        .metodo a { color: var(--accent-strong); text-underline-offset: 2px; }
+        .base-lista { display:grid; grid-template-columns:repeat(auto-fit, minmax(250px, 1fr)); gap:0.8rem; margin-bottom:2rem; }
+        .base-item { background: var(--card); border:1px solid var(--line); border-radius:8px; padding:1rem 1.1rem; font-size:0.92rem; }
+        .base-item strong { display:block; font-family:'Space Grotesk', sans-serif; font-size:1rem; margin-bottom:0.3rem; }
+        .base-item em { color: var(--muted); font-style: normal; font-size: 0.82rem; display:block; margin-top:0.4rem; }
+        ul.videos { margin: 0.4rem 0 0.8rem 1.3rem; }
+        ul.videos li { margin-bottom: 0.3rem; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="tagline">Jornalismo científico · pesquisa a cada quinze dias<span class="cursor" aria-hidden="true"></span></div>
+            <h1>Ciência em pauta</h1>
+            <p class="subtitle">O que o estudo diz, o que o método consegue medir e quem ganha com a notícia: o noticiário brasileiro de ciência lido com olhar crítico. A cada quinze dias, uma nova leva que junta casos da imprensa nacional, a leitura de como foram contados e a pesquisa acadêmica, brasileira e estrangeira, que ajuda a entender a cobertura, tudo conferido em fonte.</p>
+            <div class="meta"><strong><a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/professorarturaraujo/">Artur Araújo</a></strong> · Jornalismo, PUC-Campinas · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com">professorarturaraujo.com</a><br>Primeira leva em 20 de dezembro de 2026</div>
+            <div class="changelog">
+                <span class="changelog-label">O que mudou</span>
+                <div class="changelog-atual">20 de dezembro de 2026: página criada, com o roteiro de leitura de notícia de ciência, as leituras de base da disciplina, a primeira leva de onze achados (cinco casos do noticiário nacional, cinco leituras teóricas e um caso do acervo da disciplina), vídeos para ver em aula e os textos do blog ligados ao tema.</div>
+                <div class="changelog-contador">
+                    <span class="hit-counter-inline">
+                    <img src="https://hits.sh/araujofamilia.github.io/ciencia-em-pauta.svg?style=flat-square&amp;label=leituras&amp;color=3a2a4a&amp;labelColor=24508c" alt="Número de leituras desta página" width="70" height="20" loading="lazy">
+                    </span>
+                </div>
+            </div>
+            <div class="hero-stats"><div class="stat"><div class="stat-number" id="stat-rodadas">...</div><div class="stat-label">Levas</div></div><div class="stat"><div class="stat-number" id="stat-noticias">...</div><div class="stat-label">Casos do noticiário</div></div><div class="stat"><div class="stat-number" id="stat-teoria">...</div><div class="stat-label">Leituras teóricas</div></div><div class="stat"><div class="stat-number" id="stat-acervo">...</div><div class="stat-label">Casos do acervo</div></div></div>
+        </header><figure class="foto-commons" style="max-width:900px;margin:1.2em auto;padding:0 1em"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Instituto_Agron%C3%B4mico_de_Campinas_Foto_Martinho_Caires_150519_018.jpg?width=1200" alt="Fachada neoclássica do prédio-sede do Instituto Agronômico de Campinas, com colunas e frontão" loading="lazy" style="display:block;width:100%;max-height:420px;object-fit:cover;border-radius:6px"><figcaption style="font-size:0.85em;opacity:0.8;margin-top:0.4em">Prédio-sede do Instituto Agronômico de Campinas (IAC), um dos institutos públicos paulistas cujo fundo de pesquisa está no projeto de lei discutido nesta leva. Foto: <a target="_blank" rel="noopener noreferrer" href="https://commons.wikimedia.org/wiki/File:Instituto_Agron%C3%B4mico_de_Campinas_Foto_Martinho_Caires_150519_018.jpg">Martinho Caires, CC BY-SA 4.0, via Wikimedia Commons</a>.</figcaption></figure>
+
+        <main>
+            <p class="intro">O jornalismo de ciência costuma chegar pronto: um release, um estudo com nome de revista estrangeira, um pesquisador entusiasmado. Esta página parte das perguntas das aulas de Jornalismo e Ciências na PUC-Campinas: o que, exatamente, foi medido? Em quem? Quem mais diz isso? E quem ganha com a manchete? Os casos vêm do noticiário brasileiro. Cada achado vem marcado como <span class="tipo tipo-noticia">Notícia</span>, <span class="tipo tipo-teoria">Teoria</span> ou <span class="tipo tipo-acervo">Acervo</span> (casos guardados na hemeroteca da disciplina) e traz o que é, por que importa e onde ler. O fato ganha conceito, e o conceito ganha um caso de agora.</p>
+
+            <section class="metodo" id="como-ler">
+                <div class="rotulo">Roteiro de leitura</div>
+                <h2>Sete perguntas para ler uma notícia de ciência</h2>
+                <ol>
+                    <li><strong>Qual é o estudo?</strong> Nome, revista, data. Foi revisado por pares ou é um preprint? Saiu de um release da universidade, da revista ou da empresa? Sem estudo identificável, o texto é sobre ciência, mas não é jornalismo científico (Profeta).</li>
+                    <li><strong>Em quem foi feito?</strong> Célula, camundongo e gente não são a mesma coisa. Quantas pessoas, por quanto tempo? Resultado em animal anunciado como cura para humanos é o exagero mais comum (Sumner).</li>
+                    <li><strong>O que o método consegue medir?</strong> Todo exame tem limite. Um teste que não enxerga uma coisa não prova que ela não existe.</li>
+                    <li><strong>É associação ou causa?</strong> "Está ligado a" não é "provoca". Se o estudo observou, ele não provou o mecanismo.</li>
+                    <li><strong>Quem mais diz isso?</strong> Ouça um pesquisador que não participou do trabalho. O contraditório some com frequência da cobertura de ciência, como se o cientista fosse fonte acima de suspeita (Mônica Teixeira).</li>
+                    <li><strong>Quem paga e quem ganha?</strong> Financiador, patente, empresa parceira, disputa comercial, orçamento em jogo. A pauta de ciência também chega por quem tem interesse nela.</li>
+                    <li><strong>O que muda para o leitor, e quando?</strong> Prazo realista, custo, acesso no SUS. A promessa sem data é a marca do hype (Kamenova e Caulfield).</li>
+                </ol>
+                <p>As perguntas conversam com as cinco que a Agência Bori usa para apresentar estudos brasileiros à imprensa: qual o principal achado, como a pesquisa foi feita, como muda a vida das pessoas, como muda o que se sabia e o que acontece agora (Righetti e outros).</p>
+            </section>
+
+            <section class="grupo" id="base">
+                <h2>Leituras de base</h2>
+                <p class="grupo-desc">Os livros e artigos que sustentam a disciplina. Os achados de cada leva voltam a eles.</p>
+                <div class="base-lista">
+                    <div class="base-item"><strong>Fabíola de Oliveira</strong>Jornalismo científico (Contexto, 2002). O manual brasileiro: por que a ciência é notícia, como o repórter se prepara e como se relaciona com o pesquisador.</div>
+                    <div class="base-item"><strong>Wilson da Costa Bueno</strong>Jornalismo científico no Brasil. Os compromissos de uma prática dependente, a diferença entre divulgação e jornalismo e o lugar da ciência nacional no noticiário.</div>
+                    <div class="base-item"><strong>Nilson Lage</strong>A reportagem: teoria e técnica de entrevista e pesquisa jornalística (Record, 2001). Apuração, pesquisa e entrevista, inclusive com especialistas.</div>
+                    <div class="base-item"><strong>Mário Erbolato</strong>Jornalismo especializado (Atlas, 1981). A cobertura por áreas e o que se exige do repórter que escreve sobre um campo técnico.</div>
+                    <div class="base-item"><strong>Luisa Massarani, Martin Bauer e Litza Amorim</strong>Um raio X dos jornalistas de ciência (Comunicação &amp; Sociedade, 2013). Quem cobre ciência no Brasil e em que condições.</div>
+                    <div class="base-item"><strong>Robert K. Merton</strong>The sociology of science (University of Chicago Press, 1973). As normas da ciência (comunalismo, universalismo, desinteresse e ceticismo organizado) e o que acontece quando elas falham.<em>Em inglês.</em></div>
+                    <div class="base-item"><strong>Carl Sagan</strong>O mundo assombrado pelos demônios (Companhia das Letras). O "kit de detecção de mentiras" e a defesa do ceticismo como prática pública.</div>
+                    <div class="base-item"><strong>Robert N. Proctor e Londa Schiebinger (org.)</strong>Agnotology: the making and unmaking of ignorance (Stanford University Press, 2008). Como a dúvida é fabricada, do tabaco ao clima, e por que o negacionismo é uma indústria.<em>Em inglês.</em></div>
+                    <div class="base-item"><strong>John Willinsky</strong>The access principle (MIT Press, 2006). O acesso aberto à pesquisa e quem fica de fora quando o conhecimento tem paywall.<em>Em inglês.</em></div>
+                    <div class="base-item"><strong>Deborah Blum, Mary Knudson e Robin Marantz Henig (org.)</strong>A field guide for science writers (Oxford University Press, 2. ed., 2006), o guia da National Association of Science Writers. O ofício contado por quem cobre ciência nos Estados Unidos.<em>Em inglês.</em></div>
+                </div>
+            </section>
+
+            <section class="grupo rodada" id="leva-2026-12-20">
+                <h2>20 de dezembro de 2026</h2>
+                <p class="grupo-desc">Primeira leva: um laudo de laboratório numa briga de maionese, o Senado que virou "instituição científica", os fundos dos institutos paulistas de pesquisa, o marco da inteligência artificial votado sem texto e um estudo que virou espantalho numa coluna. Em cada caso, a pergunta é a mesma: o que foi medido, e quem está contando.</p>
+
+                <div class="manchete">
+                    <div class="rotulo">Destaque da leva</div>
+                    <p>Em 19 de dezembro de 2026, a Folha contou que a Senacon investiga, a pedido da Heinz, por que a maionese Hellmann's não traz o T de transgênico. A Unilever apresenta laudos negativos. O detalhe que decide a história está no meio da reportagem: o teste usado não consegue achar DNA em óleo refinado. <a href="#maionese-t">Leia o achado</a>.</p>
+                </div>
+
+                <h3 class="subgrupo">Os achados</h3>
+                <div class="tabela-rolagem">
+                <table>
+                    <thead><tr><th>Achado</th><th>Tipo</th><th>Quando</th></tr></thead>
+                    <tbody>
+                        <tr><td><a href="#maionese-t">O T que o laboratório não vê</a></td><td>Notícia</td><td>19 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#senado-ict">O Senado virou instituição científica</a></td><td>Notícia</td><td>Novembro e dezembro de 2026</td></tr>
+                        <tr><td><a href="#fundos-institutos">O caixa dos institutos de pesquisa</a></td><td>Notícia</td><td>Novembro e dezembro de 2026</td></tr>
+                        <tr><td><a href="#marco-ia">Urgência para uma lei sem texto</a></td><td>Notícia</td><td>16 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#estudo-espantalho">O estudo e o espantalho</a></td><td>Notícia</td><td>13 e 19 de dezembro de 2026</td></tr>
+                        <tr><td><a href="#release-exagero">O exagero começa no release</a></td><td>Teoria</td><td>Publicados em 2014, 2016 e 2019</td></tr>
+                        <tr><td><a href="#preprint">Preprint não é estudo publicado</a></td><td>Teoria</td><td>Publicados em 2021, 2022 e 2024</td></tr>
+                        <tr><td><a href="#editoria-ciencia">Nem tudo na editoria de Ciência é ciência</a></td><td>Teoria</td><td>Publicado em 2026</td></tr>
+                        <tr><td><a href="#cinco-perguntas">Cinco perguntas antes de escrever</a></td><td>Teoria</td><td>Publicado em 2022</td></tr>
+                        <tr><td><a href="#promessa-prazo">A promessa sem prazo</a></td><td>Teoria</td><td>Publicados em 2012 e 2015</td></tr>
+                        <tr><td><a href="#polilaminina">Polilaminina: esperança, Justiça e dados preliminares</a></td><td>Acervo</td><td>Fevereiro a outubro de 2026</td></tr>
+                    </tbody>
+                </table>
+                </div>
+
+                <article class="caso achado noticia" id="maionese-t">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Alimentos e biotecnologia · Brasil</div>
+                    <h3>O T que o laboratório não vê</h3>
+                    <p><strong>O que é.</strong> A pedido da Kraft Heinz, a Secretaria Nacional do Consumidor (Senacon), do Ministério da Justiça, abriu em novembro de 2025 um procedimento de monitoramento para saber se a maionese Hellmann's, da Unilever, cumpre a regra de rotulagem de transgênicos. Desde 2003, um decreto obriga o símbolo (o T preto no triângulo amarelo) quando o ingrediente transgênico passa de 1% do produto. A maionese é feita sobretudo de óleo de soja, e cerca de 98% da área de soja do Brasil é transgênica; por isso, as concorrentes trazem o T. A Hellmann's, que tem 61,4% do mercado segundo a Nielsen, não traz. A Unilever apresentou dois laudos da Eurofins, de outubro de 2025, negativos para transgênicos acima de 1%. A reportagem explica o problema: o refino do óleo a altas temperaturas destrói o DNA, e o teste padrão, o PCR, costuma dar negativo na maionese pronta mesmo quando a soja usada é 100% transgênica. Por isso, a regra manda identificar a origem pela matéria-prima e por rastreabilidade documental, não pela análise do produto final. A Senacon diz que não há posição conclusiva nem processo sancionador.</p>
+                    <p><strong>Por que importa.</strong> É o caso perfeito para a terceira pergunta do roteiro: o que o método consegue medir? "Laudo negativo" soa como prova de ausência, mas aqui o exame simplesmente não enxerga o que procura. A reportagem acerta ao ouvir um pesquisador de fora da briga, Alexandre Nepomuceno, da Embrapa, e ao contar que o caso chegou pela concorrente, que tem interesse comercial nele. Exercício: reescreva o título como se o único dado disponível fosse o laudo da Unilever. Depois, com o dado do PCR. O que muda para o leitor?</p>
+                    <p class="case-sources">Para ler: Felipe Mendes, "Maionese Hellmann's vira alvo de investigação sobre transgênico a pedido da Heinz", Folha de S.Paulo, 19/12/2026, p. A29 (edição impressa) · <a target="_blank" rel="noopener noreferrer" href="https://meioemensagem.com.br/marketing/disputa-na-categoria-coloca-tempero-na-maionese">Meio &amp; Mensagem, 18/12/2026, sobre a disputa comercial</a> · <a target="_blank" rel="noopener noreferrer" href="https://idec.org.br/em-acao/revista/o-t-da-questo/materia/e-transgenico-ou-no-e">Idec, "É transgênico ou não é?", sobre a rotulagem</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="senado-ict">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Política científica · Brasil</div>
+                    <h3>O Senado virou instituição científica</h3>
+                    <p><strong>O que é.</strong> Em 3 de novembro de 2026, o presidente do Senado, Davi Alcolumbre (União-AP), assinou um ato que classifica a Casa como Instituição Científica, Tecnológica e de Inovação (ICT) pública. O ato saiu no boletim administrativo três dias depois, com base num parecer da Advocacia do Senado de 1º de outubro, e só foi revelado pelo jornal O Estado de S. Paulo em dezembro, depois da votação do pacote fiscal. O enquadramento importa porque a regra do arcabouço fiscal deixa fora do limite de despesas os gastos de ICTs pagos com receita própria ou com convênios e contratos, inclusive com empresas privadas. A Presidência do Senado disse, em nota, que o ato não amplia automaticamente a margem de gastos. O caso tem precedente: o Tribunal de Contas da União se declarou ICT por portaria em 2025. O Jornal da Ciência, da SBPC, reproduziu a reportagem e a reação de entidades científicas.</p>
+                    <p><strong>Por que importa.</strong> Jornalismo científico também é cobrir política científica: quem financia a pesquisa, com que regra, e quem se aproveita do rótulo. Aqui a palavra "científica" funciona como chave de orçamento. Exercício para a sala: pergunte ao Senado, por e-mail ou pela Lei de Acesso à Informação, que pesquisas a Casa faz e com que recursos. Depois compare com o próximo achado, sobre os institutos de pesquisa de verdade que disputam caixa no estado de São Paulo.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://iclnoticias.com.br/alcolumbre-reconhece-senado/">ICL Notícias, sobre o ato e o parecer da Advocacia do Senado</a> · <a target="_blank" rel="noopener noreferrer" href="https://iclnoticias.com.br/ciencia-de-gabinete-senado-escapa-ajuste-fiscal/">ICL Notícias, "Ciência de gabinete", sobre o precedente do TCU</a> · O Estado de S. Paulo, dezembro de 2026, reproduzido no Jornal da Ciência (SBPC), edição de 17/12/2026.</p>
+                </article>
+
+                <article class="caso achado noticia" id="fundos-institutos">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Financiamento da pesquisa · São Paulo e Campinas</div>
+                    <h3>O caixa dos institutos de pesquisa</h3>
+                    <p><strong>O que é.</strong> O Projeto de Lei 928/2026, enviado pela gestão Tarcísio de Freitas à Assembleia Legislativa em 16 de novembro de 2026, em regime de urgência, extingue 43 fundos especiais de despesa do estado. Quinze são de institutos públicos de pesquisa, entre eles o Butantan, o Adolfo Lutz, o Pasteur e o Instituto Agronômico de Campinas (IAC). Os superávits dos fundos extintos iriam para o pagamento de aposentadorias e pensões. Levantamento da Associação dos Pesquisadores Científicos (APqC) no Portal da Transparência mostra que os quinze fundos científicos movimentaram R$ 205,2 milhões desde 2020, sendo R$ 76,2 milhões em 2026; só o Butantan arrecadou R$ 51,6 milhões neste ano. O governo chamou de "falsa" a afirmação de que o projeto reduz investimento e diz que quer juntar os fundos num caixa único. A APqC apresentou emenda para tirar os institutos do projeto. Em Campinas, a vereadora Mariana Conti organizou uma mobilização contra o projeto.</p>
+                    <p><strong>Por que importa.</strong> É versão contra versão, e o repórter só sai do empate seguindo o dinheiro. O mesmo levantamento traz um dado que pede cuidado: o fundo do IAC arrecadou R$ 71,5 mil em 2026, perto de nada diante do Butantan. Generalizar "os institutos perdem milhões" esconde que o impacto é desigual, e que para o IAC a discussão talvez seja mais de autonomia do que de valor. Pauta regional para a turma: o que o IAC paga hoje com o fundo, e o que deixaria de pagar?</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://www.correiodamanha.com.br/nacional/sao-paulo/campinas/2026/11/339467-projetos-de-tarcisio-ameacam-institutos-de-pesquisa-como-iac-butantan-adolfo-lutz-e-pasteur.html">Correio da Manhã (Campinas), novembro de 2026, com os números da APqC</a> · <a target="_blank" rel="noopener noreferrer" href="https://iclnoticias.com.br/pesquisadores-temem-corte-de-verba/">Folhapress, via ICL Notícias, com a resposta do governo</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.al.sp.gov.br/noticia/?id=515315">Alesp, 09/12/2026, sobre o debate em plenário</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="marco-ia">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Tecnologia e regulação · Brasil</div>
+                    <h3>Urgência para uma lei sem texto</h3>
+                    <p><strong>O que é.</strong> Em 16 de dezembro de 2026, a Câmara dos Deputados aprovou, por 298 votos a 154 e duas abstenções, a urgência do Projeto de Lei 2.338/2023, o marco legal da inteligência artificial, aprovado pelo Senado em dezembro de 2024. Com a urgência, o projeto pode ir direto ao plenário. O relator, Aguinaldo Ribeiro (PP-PB), ainda não tinha apresentado o parecer. Partidos de oposição criticaram a votação sem relatório, e uma carta aberta de 84 entidades pedia mais prazo, transparência e a publicação do texto com antecedência.</p>
+                    <p><strong>Por que importa.</strong> Como cobrir uma lei que ainda não tem texto? Parte do noticiário tratou a urgência como se o mérito estivesse decidido. Urgência é rito, não aprovação. O cuidado aqui é o mesmo da ciência: não descrever resultado que ainda não existe. Quando o parecer sair, a pauta é ler o texto inteiro e comparar com a versão do Senado, que previa um sistema de regulação coordenado pela ANPD e remuneração por conteúdo protegido usado no treinamento de IA.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://www.jornaldocomercio.com/politica/2026/12/1274316-camara-aprova-urgencia-para-o-projeto-de-lei-que-regulamenta-inteligencia-artificial-no-brasil.html">Jornal do Comércio, 16/12/2026</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.correiodamanha.com.br/politica/2026/12/344067-camara-aprova-urgencia-de-projeto-que-regulamenta-inteligencia-artificial.html">Correio da Manhã, 16/12/2026, sobre as críticas à votação sem relatório</a> · <a target="_blank" rel="noopener noreferrer" href="https://paraibabusiness.com.br/marco-legal-da-ia-camara-aprova-urgencia-por-298-votos-com-relator-paraibano/">Paraíba Business, 17/12/2026, sobre a carta das entidades</a>.</p>
+                </article>
+
+                <article class="caso achado noticia" id="estudo-espantalho">
+                    <div class="case-meta"><span class="tipo tipo-noticia">Notícia</span> Ciência e debate público · Brasil</div>
+                    <h3>O estudo e o espantalho</h3>
+                    <p><strong>O que é.</strong> Na coluna de domingo, 13 de dezembro de 2026, na Folha, o economista Samuel Pessôa comentou um estudo do Made, centro de pesquisa da FEA-USP, sobre mudanças nas regras do arcabouço fiscal, e o descreveu como a tese de um investimento público que se paga sozinho. Em 19 de dezembro, dois autores do estudo, Clara Brenck (UFMG) e Guilherme Klein (UFRJ), responderam no mesmo jornal: essa não é a tese, e a coluna confundiu multiplicador com elasticidade. O estudo simula o que aconteceria até 2030 se o limite de crescimento da despesa passasse de 70% para 90% do crescimento da receita, com o espaço extra dirigido ao investimento público, usando um multiplicador de 2,4 estimado em artigo publicado em 2026 na revista Estudos Econômicos.</p>
+                    <p><strong>Por que importa.</strong> Muito estudo chega ao leitor pela opinião de alguém, não pela leitura do próprio estudo. Quem só leu a coluna ficou com uma versão que os autores não reconhecem. O exercício é o da primeira pergunta do roteiro: ache o estudo, leia o resumo e a seção de método, e diga com as próprias palavras o que ele simula. Vale também como lição de vocabulário: em ciência, uma palavra técnica trocada muda a conclusão.</p>
+                    <p class="case-sources">Para ler: Samuel Pessôa, coluna, Folha de S.Paulo, 13/12/2026 · Clara Brenck e Guilherme Klein, "Caricaturas e espantalhos são retrocesso ao debate", Folha de S.Paulo, 19/12/2026 (edições impressas). O caso conversa com a página <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/economia-na-lousa/">Economia na lousa</a>.</p>
+                </article>
+
+                <article class="caso achado teoria" id="release-exagero">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Divulgação e assessoria · Reino Unido</div>
+                    <h3>O exagero começa no release</h3>
+                    <p><strong>O que é.</strong> Petroc Sumner e colegas compararam 462 releases de 20 universidades britânicas, de 2011, com os artigos científicos e as 668 notícias que deles saíram. Entre 33% e 40% dos releases já exageravam: conselho ao leitor que o estudo não dava, causa onde havia só correlação, conclusão para humanos tirada de estudo em animal. Quando o release exagerava, a notícia exagerava muito mais vezes (de 58% a 86% dos casos, conforme o tipo) do que quando o release era fiel (de 10% a 18%). E o exagero não rendeu mais cobertura. Um segundo estudo, com releases de revistas científicas, achou o mesmo padrão e mostrou que as ressalvas postas no release também chegam às notícias. Uma replicação de 2019 confirmou o padrão para causa e para extrapolação de animais, mas não para o conselho ao leitor.</p>
+                    <p><strong>Por que importa.</strong> Culpar o repórter pelo sensacionalismo é fácil; o dado mostra que boa parte do exagero vem da própria instituição de pesquisa. Para quem vai trabalhar em assessoria, a lição é que ressalva não espanta jornalista. Para quem vai trabalhar em redação, o release é ponto de partida, não fonte final.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1136/bmj.g7015">Sumner e outros, BMJ, 2014</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1371/journal.pone.0168217">Sumner e outros, PLoS ONE, 2016</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.12688/wellcomeopenres.15486.2">Bratton e outros, Wellcome Open Research, 2019</a>. Todos em inglês e de acesso aberto.</p>
+                </article>
+
+                <article class="caso achado teoria" id="preprint">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Método e incerteza · Internacional</div>
+                    <h3>Preprint não é estudo publicado</h3>
+                    <p><strong>O que é.</strong> Preprint é o artigo divulgado antes da revisão por pares. Alice Fleerackers e colegas mostraram que, nos primeiros meses da pandemia, veículos digitais citaram preprints de covid com frequência e muitas vezes os chamaram só de "pesquisa", sem avisar que não tinham sido revisados. Em entrevistas com 19 jornalistas de saúde e ciência, o grupo encontrou cautela e estratégias novas, como dizer no texto que se trata de preprint, mas também falta de tempo e de formação para avaliar o trabalho. Num terceiro estudo, com 11.538 preprints mencionados em 94 veículos de língua inglesa entre 2014 e 2021, o salto de cobertura ficou restrito à covid.</p>
+                    <p><strong>Por que importa.</strong> A primeira pergunta do roteiro inclui "foi revisado?". A revisão por pares não garante que o estudo esteja certo, mas sua ausência precisa estar escrita na notícia, com destaque.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1080/10410236.2020.1864892">Fleerackers e outros, Health Communication, 2021</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1371/journal.pone.0277769">Fleerackers e outros, PLoS ONE, 2022</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1162/qss_a_00282">Fleerackers e outros, Quantitative Science Studies, 2024</a>. Em inglês.</p>
+                </article>
+
+                <article class="caso achado teoria" id="editoria-ciencia">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Cobertura de ciência · Brasil</div>
+                    <h3>Nem tudo na editoria de Ciência é ciência</h3>
+                    <p><strong>O que é.</strong> Guilherme Augusto Caruso Profeta analisou 30 edições não consecutivas da Folha de S.Paulo, de outubro de 2022 a maio de 2023, e classificou os textos da editoria de Ciência por tema: astronomia e espaço, genética, paleontologia, arqueologia, meio ambiente, bastidores da ciência e opinião. O achado principal: 44% dos textos não se baseavam em pesquisa científica. Seriam textos "sobre ciência", mas não jornalismo científico.</p>
+                    <p><strong>Por que importa.</strong> A distinção ajuda a ler esta própria página: o caso do Senado e o dos fundos paulistas são notícias de política científica, sem estudo por trás; o da maionese e o do Made giram em torno de um método e de um estudo. Os dois tipos são necessários, mas pedem apuração diferente.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.5007/1984-6924.2024.e97705">Profeta, Estudos em Jornalismo e Mídia, 2026</a> · para comparar com o passado, <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.3895/s1982-873x2008000100005">Amorim e Massarani, sobre três jornais brasileiros em 2004</a>.</p>
+                </article>
+
+                <article class="caso achado teoria" id="cinco-perguntas">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Divulgação científica · Brasil</div>
+                    <h3>Cinco perguntas antes de escrever</h3>
+                    <p><strong>O que é.</strong> A Agência Bori distribui estudos brasileiros a jornalistas antes da publicação, num texto que fica entre o release e a notícia. Sabine Righetti e colegas, da Unicamp, descrevem o modelo a partir de cinco perguntas: qual o principal achado, como a pesquisa foi feita, como os resultados mudam a vida das pessoas, como mudam o que se sabia na área e o que acontece agora. O ponto de partida do artigo é um dado incômodo: nove em cada dez brasileiros não sabem citar uma instituição que faça pesquisa no país nem um cientista brasileiro.</p>
+                    <p><strong>Por que importa.</strong> É uma ferramenta pronta para a sala e para a redação, e nasceu perto de nós, em Campinas. As cinco perguntas viram pauta de qualquer estudo, e a última, "o que acontece agora", é a que mais falta nas notícias de saúde.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1590/1809-58442022120en">Righetti e outros, Intercom, 2022</a>.</p>
+                </article>
+
+                <article class="caso achado teoria" id="promessa-prazo">
+                    <div class="case-meta"><span class="tipo tipo-teoria">Teoria</span> Hype e medicina regenerativa · Internacional</div>
+                    <h3>A promessa sem prazo</h3>
+                    <p><strong>O que é.</strong> Tania Bubela e colegas compararam 13.249 notícias sobre terapias com células-tronco com 3.404 ensaios clínicos registrados: os jornais falavam de doenças neurológicas e de células embrionárias, enquanto os testes reais usavam sobretudo outros tipos de célula, em fases iniciais. Kalina Kamenova e Timothy Caulfield analisaram jornais do Canadá, dos Estados Unidos e do Reino Unido entre 2010 e 2013 e encontraram prazos otimistas para a chegada das terapias, que não mudaram nem depois do fim de um programa pioneiro, com os próprios cientistas como voz dominante.</p>
+                    <p><strong>Por que importa.</strong> O cientista entusiasmado também é fonte com interesse: financiamento, prestígio, patente. A última pergunta do roteiro (quando muda para o leitor?) é a defesa contra o hype. Leia este achado junto com o da polilaminina, logo abaixo.</p>
+                    <p class="case-sources">Para ler: <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1186/1741-7015-10-133">Bubela e outros, BMC Medicine, 2012</a> · <a target="_blank" rel="noopener noreferrer" href="https://doi.org/10.1126/scitranslmed.3010496">Kamenova e Caulfield, Science Translational Medicine, 2015</a>. Em inglês.</p>
+                </article>
+
+                <article class="caso achado acervo" id="polilaminina">
+                    <div class="case-meta"><span class="tipo tipo-acervo">Acervo</span> Saúde e pesquisa clínica · Brasil</div>
+                    <h3>Polilaminina: esperança, Justiça e dados preliminares</h3>
+                    <p><strong>O que é.</strong> A polilaminina é uma molécula estudada há quase trinta anos na UFRJ pela bióloga Tatiana Sampaio, em parceria com o laboratório Cristália, para lesões completas e recentes da medula. Depois de resultados preliminares animadores, pacientes passaram a obter o produto por ordem judicial. Em fevereiro de 2026, a imprensa noticiou a morte de três pacientes que o tinham recebido por essa via; o Cristália negou relação com o tratamento. No mesmo mês, a pesquisadora admitiu erros no artigo do estudo piloto, como a divergência entre um gráfico e uma tabela, e entidades científicas criticaram a hipótese de seguir sem grupo de controle. Em outubro de 2026, depois de nove mortes notificadas entre pacientes de uso compassivo, a Anvisa restringiu o acesso aos critérios do estudo clínico, e a pesquisadora reagiu em vídeo; a agência respondeu acusando desinformação.</p>
+                    <p><strong>Por que importa.</strong> O caso reúne quase todas as perguntas do roteiro: estudo pequeno e sem controle, resultado preliminar celebrado, decisões judiciais no lugar da regra sanitária, morte que não prova causa (nem a descarta) e uma cientista que vira personagem. A hemeroteca da disciplina guarda a cobertura de janeiro e fevereiro de 2026, boa para comparar o tom do começo com o de agora.</p>
+                    <p class="case-sources">Para ler: recortes da hemeroteca de Jornalismo e Ciências (jan. e fev. 2026) · <a target="_blank" rel="noopener noreferrer" href="https://www.band.com.br/saude/noticias/polilaminina-cientista-tatiana-sampaio-cogita-estudo-sem-grupo-controle-202602241104">Band, 24/02/2026, sobre o grupo de controle</a> · <a target="_blank" rel="noopener noreferrer" href="https://forbes.com.br/forbes-saude/2026/10/anvisa-restringe-acesso-a-polilaminina-apos-nove-mortes-e-pesquisadora-critica-decisao/">Forbes, outubro de 2026, sobre a restrição da Anvisa</a> · <a target="_blank" rel="noopener noreferrer" href="https://www.itatiaia.com.br/saude/anvisa-rebate-tatiana-sampaio-sobre-restricao-a-polilaminina-e-cita-falta-de-dados/">Itatiaia, sobre a resposta da Anvisa</a>.</p>
+                </article>
+
+                <h3 class="subgrupo">Para ver em aula</h3>
+                <p>Vídeos da videoteca da disciplina que conversam com esta leva (os alunos encontram o acervo pelo Canvas):</p>
+                <ul class="videos">
+                    <li>Mariluce Moura sobre jornalismo científico, para o roteiro de leitura.</li>
+                    <li>"Ciência da covid", reportagem da EPTV de 12 de março de 2025, para os achados sobre preprint e incerteza.</li>
+                    <li>"Por que não temos prêmio Nobel", para os achados sobre o financiamento da pesquisa.</li>
+                    <li>Bertha Lutz, da série Ciência em Gotas, e o minidocumentário sobre Niède Guidon, sobre cientistas brasileiras que o noticiário esqueceu.</li>
+                </ul>
+            </section>
+
+            <aside class="leia-tambem" id="no-blog">
+                <div class="rotulo">No blog</div>
+                <h3>Textos do blog sobre jornalismo e ciência</h3>
+                <p>Os textos do blog ligados ao tema ficam na tag <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/tag/ciencias/">Jornalismo e Ciências</a> e na categoria <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/category/jornalismo-e-ciencias/">Jornalismo e ciências</a>.</p>
+                <p>Para ler junto com esta página: <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2026/12/09/quando-dobra-o-risco-nao-quer-dizer-nada/">Quando "dobra o risco" não quer dizer nada</a> · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2026/12/17/quando-a-casa-decimal-nao-existe/">Quando a casa decimal não existe</a> · e dois textos de 2024: <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2024/02/22/o-acesso-aberto-como-caminho-para-uma-ciencia-melhor/">O acesso aberto como caminho para uma ciência melhor</a> · <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com/2024/02/19/o-desafio-de-colocar-a-economia-verde-no-azul/">O desafio de colocar a economia verde no azul</a></p>
+            </aside>
+
+            <p class="fecho">Viu uma notícia de ciência que anunciou cura sem estudo, ou um estudo brasileiro que merecia mais espaço? Escreva para o autor pelo <a target="_blank" rel="noopener noreferrer" href="https://professorarturaraujo.com">site</a>.</p>
+        </main>
+
+        <footer>
+            <p>Ciência em pauta · Artur Araújo · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/economia-na-lousa/">Economia na lousa</a> · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/matematica-para-jornalistas/">Matemática para jornalistas</a> · <a target="_blank" rel="noopener noreferrer" href="https://araujofamilia.github.io/guia-fontes-digitais/guia-fontes-digitais.html">Guia de Fontes Digitais</a></p>
+            <p class="autoria" style="font-size:0.85em;opacity:0.8">Autoria: Artur Vasconcellos Araujo, professor de Jornalismo da PUC-Campinas · <a target="_blank" rel="noopener noreferrer" href="http://lattes.cnpq.br/9595280289906682">Currículo Lattes</a> · <a target="_blank" rel="noopener noreferrer" href="https://orcid.org/0009-0000-2811-7380">ORCID 0009-0000-2811-7380</a></p><p class="aviso-ia">Site feito com apoio de IA, sob supervisão do professor Artur Araujo.</p>
+            <button class="back-to-top" id="back-to-top" aria-label="Voltar ao topo">↑</button>
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('stat-rodadas').textContent = document.querySelectorAll('.rodada').length;
+        document.getElementById('stat-noticias').textContent = document.querySelectorAll('.achado.noticia').length;
+        document.getElementById('stat-teoria').textContent = document.querySelectorAll('.achado.teoria').length;
+        document.getElementById('stat-acervo').textContent = document.querySelectorAll('.achado.acervo').length;
+        const topo = document.getElementById('back-to-top');
+        window.addEventListener('scroll', () => { topo.classList.toggle('show', window.pageYOffset > 300); });
+        topo.addEventListener('click', () => { window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    </script>
+</body>
+</html>

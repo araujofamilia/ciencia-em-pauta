@@ -1,6 +1,6 @@
 # Ciência em pauta
 
-Jornalismo científico com olhar crítico: o que o estudo diz, o que o método consegue medir e quem ganha com a notícia. Casos do noticiário brasileiro, leitura de como foram contados e pesquisa acadêmica, nacional e internacional, conferidos em fonte. Nova leva a cada quinze dias. Projeto da disciplina Jornalismo e Ciências.
+Divulgação científica praticada no Brasil, com olhar crítico: quem leva a ciência ao público, o que o estudo diz, o que o método consegue medir e quem ganha com a notícia. Outros temas entram quando ajudam a entender esse foco. Casos do noticiário brasileiro, leitura de como foram contados e pesquisa acadêmica, nacional e internacional, conferidos em fonte. Nova leva a cada quinze dias. Projeto da disciplina Jornalismo e Ciências.
 
 Página: https://araujofamilia.github.io/ciencia-em-pauta/
 
